@@ -147,7 +147,7 @@ Follow these steps to run the project locally.
 
 1. Clone the Repository
 
-git clone https://github.com/YOUR_USERNAME/personal-expense-tracker.git
+git clone https://github.com/Dhiraj-Kale/Personal_Expense_Tracker.git
 
 Navigate to the project directory:
 
@@ -331,7 +331,7 @@ This project can be distributed under the MIT License. Add a "LICENSE" file to t
 
 Your Name
 
-- GitHub: "YOUR_USERNAME" (https://github.com/YOUR_USERNAME)
+- GitHub: "Dhiraj-Kale" https://github.com/Dhiraj-Kale/
 
 ---
 
