@@ -1,0 +1,50 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Home | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<section class="bg-white rounded-4 p-4 p-md-5 shadow-sm mb-4">
+    <h1 class="fw-bold">Welcome to your Expense Tracker!</h1>
+
+    <p class="text-secondary mt-3">
+        Manage your income, track your expenses, and plan your
+        monthly budget in one place.
+    </p>
+
+    <button class="btn btn-primary mt-2" disabled>
+        Dashboard Coming Soon
+    </button>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 rounded-4 p-4 h-100 shadow-sm">
+            <h4>Income</h4>
+            <p class="text-secondary mb-0">
+                Record and review your earnings.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 rounded-4 p-4 h-100 shadow-sm">
+            <h4>Expenses</h4>
+            <p class="text-secondary mb-0">
+                Organize spending by category.
+            </p>
+        </div>
+    </div>
+
+    
+<div class="col-md-4">
+    <div class="card border-0 rounded-4 p-4 h-100 shadow-sm">
+        <h4>Expense Categories</h4>
+        <p class="text-secondary mb-0">
+            Categories available:
+            <strong>{{ categories_count }}</strong>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

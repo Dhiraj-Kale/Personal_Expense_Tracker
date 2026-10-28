@@ -1,0 +1,26 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Categories | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-4 p-4 shadow-sm">
+    <h2 class="fw-bold mb-3">Expense & Income Categories</h2>
+
+    <p class="text-secondary">
+        View the categories available in your expense tracker.
+    </p>
+
+    <div class="list-group">
+        {% for category in categories %}
+            <div class="list-group-item py-3">
+                {{ category.name }}
+            </div>
+        {% empty %}
+            <div class="list-group-item text-secondary">
+                No categories found.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
