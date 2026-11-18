@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="fw-bold mb-1">Dashboard</h2><p class="text-secondary mb-0">Your current month's overview</p></div><a class="btn btn-primary" href="{% url 'transactions:add' %}">+ Add transaction</a></div>
+<div class="row g-3 mb-4">
+ <div class="col-md-4"><div class="card p-4"><div class="text-secondary">Income</div><div class="amount text-success">₹{{ income|floatformat:2 }}</div></div></div>
+ <div class="col-md-4"><div class="card p-4"><div class="text-secondary">Expenses</div><div class="amount text-danger">₹{{ expense|floatformat:2 }}</div></div></div>
+ <div class="col-md-4"><div class="card p-4"><div class="text-secondary">Net balance</div><div class="amount">₹{{ balance|floatformat:2 }}</div></div></div>
+</div>
+<div class="card p-4"><div class="d-flex justify-content-between"><h5 class="fw-bold">Recent transactions</h5><a href="{% url 'transactions:list' %}">View all</a></div>
+<table class="table align-middle"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th class="text-end">Amount</th></tr></thead><tbody>
+{% for t in recent %}<tr><td>{{ t.transaction_date|date:"d M Y" }}</td><td>{{ t.transaction_type|title }}</td><td>{{ t.category }}</td><td>{{ t.description|default:"—" }}</td><td class="text-end">₹{{ t.amount.to_decimal|default:t.amount }}</td></tr>{% empty %}<tr><td colspan="5" class="text-center text-secondary">No transactions yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

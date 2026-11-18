@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}{% block title %}Monthly report{% endblock %}
+{% block content %}<h2 class="fw-bold mb-3">Monthly report</h2><div class="card p-4 mb-3"><form class="row g-2"><div class="col-auto"><label class="form-label">Year</label><input class="form-control" type="number" name="year" value="{{ year }}"></div><div class="col-auto"><label class="form-label">Month</label><input class="form-control" type="number" name="month" min="1" max="12" value="{{ month }}"></div><div class="col-auto align-self-end"><button class="btn btn-primary">View report</button></div></form></div>
+<div class="card p-4"><canvas id="reportChart" height="110"></canvas></div>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+const labels={{ labels|safe }}, values={{ values|safe }}, kinds={{ kinds|safe }};
+new Chart(document.getElementById('reportChart'),{type:'bar',data:{labels:labels.map((v,i)=>v+' ('+kinds[i]+')'),datasets:[{label:'Amount (₹)',data:values}]},options:{responsive:true}});
+</script>{% endblock %}

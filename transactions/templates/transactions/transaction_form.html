@@ -8,11 +8,14 @@
     <div class="col-lg-7">
         <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm">
             <h2 class="fw-bold mb-2">Add Transaction</h2>
-            <p class="text-secondary mb-4">
-                Record your income or expenses.
-            </p>
+            {% if success_message %}
+    <div class="alert alert-success" role="alert">
+        {{ success_message }}
+    </div>
+{% endif %}
 
-            <form>
+            <form method="POST">
+            {% csrf_token %}
                 <div class="mb-3">
                     <label for="transaction_type" class="form-label">
                         Transaction Type

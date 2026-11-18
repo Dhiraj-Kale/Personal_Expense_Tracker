@@ -338,7 +338,3 @@ Your Name
 ⭐ If you find this project useful, consider giving the repository a star!
 
 Personal Expense Tracker — Track your money, manage your budget, and build better financial habits.
-
-Transaction Data
-
-Each transaction contains relevant information such as:

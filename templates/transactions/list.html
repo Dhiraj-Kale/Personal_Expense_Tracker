@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}{% block title %}Transactions{% endblock %}
+{% block content %}<div class="d-flex justify-content-between mb-3"><h2 class="fw-bold">Transactions</h2><a class="btn btn-primary" href="{% url 'transactions:add' %}">+ Add transaction</a></div>
+<div class="card p-3"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th>Actions</th></tr></thead><tbody>
+{% for t in transactions %}<tr><td>{{ t.transaction_date|date:"d M Y" }}</td><td>{{ t.transaction_type|title }}</td><td>{{ t.category }}</td><td>{{ t.description|default:"—" }}</td><td>₹{{ t.amount.to_decimal|default:t.amount }}</td><td><a class="btn btn-sm btn-outline-primary" href="{% url 'transactions:edit' t.id %}">Edit</a>
+<form class="d-inline" method="post" action="{% url 'transactions:delete' t.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this transaction?')">Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="text-center text-secondary">No transactions found.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}
