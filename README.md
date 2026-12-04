@@ -1,340 +1,329 @@
-💰 Personal Expense Tracker
+# 💰 Personal Expense Tracker
 
-A web-based personal finance management application built using Python, Django, and MongoDB. It helps users track income and expenses, manage monthly budgets, categorize transactions, and analyze their spending habits through interactive charts and reports.
+A web-based personal finance management application built with **Python,
+Django, and MongoDB**. It helps users manage income and expenses,
+organize transactions into categories, set monthly budgets, and review
+spending through a dashboard and visual reports.
 
-📌 Project Overview
+## 📌 Project Overview
 
-The Personal Expense Tracker is a college mini-project designed to simplify personal financial management. It provides a centralized platform where users can record their financial transactions, monitor their available balance, set monthly spending limits, and understand their financial activities.
+Personal Expense Tracker is a college mini-project designed to make
+everyday financial tracking easier. Users can create an account, record
+income and expenses, review their transaction history, and monitor
+monthly budgets.
 
-The application aims to promote responsible spending habits through a simple, user-friendly, and secure interface.
+The application uses Django for web routing, views, templates, and
+authentication workflows, and MongoDB accessed through PyMongo for
+storing application data.
 
-🎯 Project Objectives
+## 🎯 Project Objectives
 
-- Develop a simple and user-friendly expense tracking application.
-- Record and manage income and expenses digitally.
-- Organize transactions into meaningful categories.
-- Calculate total income, expenses, balance, and monthly savings.
-- Set monthly budgets and monitor spending limits.
-- Generate visual reports and charts to analyze spending patterns.
-- Protect users' financial data through authentication and access control.
+-   Provide a simple interface for recording personal finances.
+-   Maintain digital records of income and expenses.
+-   Organize transactions by category.
+-   Display income, expenses, and available balance.
+-   Allow users to create and monitor monthly budgets.
+-   Present financial summaries and charts.
+-   Keep each user's financial records separate through authentication
+    and user-level filtering.
 
-✨ Key Features
+## ✨ Features
 
-🔐 User Authentication
+### 🔐 User Accounts
 
-- User registration and login.
-- Secure password hashing.
-- Logout and session management.
-- Private financial records for individual users.
+-   User registration and login.
+-   Password hashing.
+-   Logout and session management.
+-   User-specific financial records.
 
-📊 Dashboard
+### 📊 Dashboard
 
-- Total income overview.
-- Total expenses overview.
-- Available balance calculation.
-- Current-month financial summary.
-- Recent transaction history.
-- Monthly budget progress.
+-   Current-month income and expense summaries.
+-   Available balance overview.
+-   Recent transaction history.
+-   Monthly budget progress.
 
-💸 Transaction Management
+### 💸 Transaction Management
 
-- Add income and expense transactions.
-- View, edit, and delete transactions.
-- Record transaction amount, date, category, and description.
-- Filter transactions by date and transaction type.
+-   Add income and expense transactions.
+-   View transaction history.
+-   Edit and delete transactions.
+-   Store amount, category, date, and description.
+-   Keep records associated with the signed-in user.
 
-🗂️ Category Management
+### 🗂️ Categories
 
-- Organize transactions into categories.
-- Support for default and user-defined categories.
-- Expense categories such as food, transportation, education, shopping, entertainment, and accommodation.
-- Income categories such as salary, business income, and other income.
+-   Separate income and expense categories.
+-   Seed the default categories using a Django management command.
+-   Default expense categories: Food, Transport, Shopping, Bills,
+    Health, and Education.
+-   Default income categories: Salary, Freelancing, Business, and Other
+    Income.
 
-🎯 Budget Management
+### 🎯 Monthly Budgets
 
-- Set monthly spending limits.
-- Track expenses against the monthly budget.
-- Calculate the remaining budget.
-- Display warnings when spending limits are reached or exceeded.
+-   Create monthly spending budgets.
+-   Track expenses against a budget.
+-   View remaining budget information.
 
-📈 Reports and Analytics
+### 📈 Reports
 
-- Monthly income and expense summaries.
-- Category-wise expense charts.
-- Daily spending trends.
-- Monthly savings calculations.
-- Interactive data visualization using Chart.js.
+-   Monthly income and expense summaries.
+-   Category-based spending visualization.
+-   Charts using Chart.js.
 
-🛠️ Technologies Used
+## 🛠️ Technologies Used
 
-Technology| Purpose
-Python| Main programming language
-Django| Backend web framework
-MongoDB| Database
-PyMongo| MongoDB integration with Python
-HTML5| Web page structure
-CSS3| Styling and layout
-Bootstrap 5| Responsive user interface
-JavaScript| Client-side interactions
-Chart.js| Charts and data visualization
-Visual Studio Code| Development environment
-MongoDB Compass| Database inspection and management
+  Technology           Purpose
+  -------------------- --------------------------------------------
+  Python               Main programming language
+  Django               Web framework
+  MongoDB              Database
+  PyMongo              MongoDB connection and database operations
+  HTML5                Page structure
+  CSS3                 Styling
+  Bootstrap 5          Responsive interface
+  JavaScript           Client-side interactions
+  Chart.js             Data visualization
+  Visual Studio Code   Development environment
+  MongoDB Compass      Database inspection
 
-🏗️ Application Modules
+## 🏗️ Application Modules
 
-The application is organized into the following modules:
+1.  **Accounts** --- registration, login, logout, and session
+    management.
+2.  **Core** --- shared utilities, database connection, and dashboard
+    functionality.
+3.  **Transactions** --- adding, viewing, editing, and deleting
+    transactions.
+4.  **Budgets** --- monthly budget creation and tracking.
+5.  **Reports** --- monthly summaries and charts.
 
-1. Accounts Module — Registration, login, logout, and session management.
-2. Dashboard Module — Financial summaries, available balance, and recent transactions.
-3. Transaction Module — Creation, viewing, editing, deletion, and filtering of transactions.
-4. Category Module — Management of income and expense categories.
-5. Budget Module — Monthly budgets, budget tracking, and spending alerts.
-6. Reports Module — Financial summaries, spending trends, and graphical reports.
-7. Core Module — Shared configuration, database connectivity, and utility functions.
+## 🗄️ Database Design
 
-🗄️ Database Design
+The application uses MongoDB. The main collections are:
 
-MongoDB is used as the primary database for storing application data.
+  Collection       Description
+  ---------------- ----------------------------------------------
+  `users`          User account information and password hashes
+  `categories`     Income and expense categories
+  `transactions`   Income and expense records
+  `budgets`        Monthly spending limits
 
-Collection| Description
-"users"| User account information and password hashes
-"categories"| Default and user-defined transaction categories
-"transactions"| Income and expense records
-"budgets"| Monthly spending limits
-"sessions"| Session data, if database-backed sessions are configured
-- Transaction ID
-- User ID
-- Transaction type (income or expense)
-- Amount
-- Category
-- Transaction date
-- Description
+Transactions and budgets are associated with a user. Application queries
+should restrict records to the currently authenticated user.
 
-Budget Data
+The project uses signed-cookie sessions; it does not require a MongoDB
+`sessions` collection for this session configuration.
 
-Each budget contains relevant information such as:
+## ⚙️ Requirements
 
-- Budget ID
-- User ID
-- Month and year
-- Spending limit
+-   Python 3
+-   pip
+-   MongoDB Community Server running locally, or a configured MongoDB
+    deployment
+-   A modern web browser
+-   Visual Studio Code or another code editor (recommended)
 
-Data security: Each transaction and budget is associated with its respective user account. 
-The application must enforce user-level access controls to prevent unauthorized access to private financial records.
+## 🚀 Installation and Setup
 
-⚙️ System Requirements
+### 1. Clone the repository
 
-Software Requirements
-
-- Python 3
-- Django
-- MongoDB Server or MongoDB Atlas
-- PyMongo
-- pip package manager
-- Visual Studio Code or another code editor
-- A modern web browser
-
-Hardware Requirements
-
-- Computer or laptop capable of running Python and the development environment.
-- Minimum 4 GB RAM recommended.
-- Sufficient disk space for project dependencies and database storage.
-- Internet connection if using MongoDB Atlas.
-
-🚀 Installation and Setup
-
-Follow these steps to run the project locally.
-
-1. Clone the Repository
-
+``` bash
 git clone https://github.com/Dhiraj-Kale/Personal_Expense_Tracker.git
+cd Personal_Expense_Tracker
+```
 
-Navigate to the project directory:
+If you downloaded the source-code ZIP instead, extract it and open the
+folder containing `manage.py` in your terminal.
 
-cd personal-expense-tracker
+### 2. Create a virtual environment
 
-2. Create a Virtual Environment
-
+``` bash
 python -m venv venv
+```
 
-Activate the virtual environment.
+### 3. Activate the virtual environment
 
-Windows:
+**Windows PowerShell:**
 
-venv\Scripts\activate
+``` powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\venv\Scripts\Activate.ps1
+```
 
-Linux/macOS:
+**Windows Command Prompt:**
 
+``` bat
+venv\Scripts\activate.bat
+```
+
+**Linux/macOS:**
+
+``` bash
 source venv/bin/activate
+```
 
-3. Install Dependencies
+### 4. Install dependencies
 
-If the project contains a "requirements.txt" file, run:
+``` bash
+python -m pip install -r requirements.txt
+```
 
-pip install -r requirements.txt
+### 5. Configure environment variables
 
-Otherwise, install the initial dependencies:
+Create a file named `.env` in the same directory as `manage.py`. Add:
 
-pip install django pymongo
+``` env
+SECRET_KEY=replace-with-a-long-random-secret
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+MONGO_URI=mongodb://localhost:27017
+MONGO_DB_NAME=personal_expense_tracker
+```
 
-Additional packages may be required depending on the final implementation.
+Keep `.env` private. Do not commit it to GitHub. The repository should
+contain `.env.example` with placeholder values, not real credentials.
 
-4. Configure MongoDB
+### 6. Start MongoDB
 
-Start your local MongoDB server or create a MongoDB Atlas database.
+Make sure your local MongoDB service is running before starting the
+Django application.
 
-Configure the MongoDB connection string using environment variables or the project's configuration settings.
+### 7. Create the default categories
 
-Example environment variable:
+``` bash
+python manage.py seed_categories
+```
 
-MONGODB_URI=mongodb://localhost:27017/
-MONGODB_NAME=personal_expense_tracker
+This command creates or updates the application's default income and
+expense categories.
 
-Do not commit database credentials, secret keys, or other sensitive configuration values to GitHub.
+### 8. Check the Django project
 
-Note: Django does not use PyMongo as its default database backend. This project must configure MongoDB integration explicitly, using PyMongo for database operations or a compatible integration where appropriate.
+``` bash
+python manage.py check
+```
 
-5. Run the Application
+### 9. Start the development server
 
-After configuring the database and completing the project's Django settings, run:
-
+``` bash
 python manage.py runserver
+```
 
-Open the following address in your browser:
+Open this address in your browser:
 
-http://127.0.0.1:8000/
+<http://127.0.0.1:8000/>
 
-Note: The exact setup steps may vary depending on the project's implementation and database integration.
+To stop the development server, press `Ctrl + C` in the terminal.
 
-🔄 Application Workflow
+## 🔄 Application Workflow
 
-1. The user registers for an account or logs in.
-2. The application authenticates the user.
-3. The user accesses the dashboard.
-4. Income and expense transactions are added and categorized.
-5. Transaction data is validated and stored in MongoDB.
-6. The dashboard calculates income, expenses, balance, and budget usage.
-7. The user views financial summaries and spending charts.
-8. The user manages monthly budgets and reviews spending patterns.
+1.  A user registers or logs in.
+2.  The application creates an authenticated session.
+3.  The user opens the dashboard.
+4.  The user records income or expenses and selects a category.
+5.  Transaction data is stored in MongoDB.
+6.  The dashboard displays financial summaries and recent transactions.
+7.  The user can create monthly budgets.
+8.  The user reviews reports and charts.
 
-📁 Suggested Project Structure
+## 📁 Project Structure
 
-The following is a suggested directory structure. It can be adjusted to match the actual implementation.
+The main folders and files are organized approximately as follows.
+Individual files may vary as the project develops.
 
-personal-expense-tracker/
-│
+``` text
+Personal_Expense_Tracker/
 ├── manage.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 ├── .env.example
-│
 ├── config/
-│   ├── init.py
+│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   └── wsgi.py
-│
 ├── accounts/
-│   ├── views.py
-│   ├── urls.py
-│   └── templates/
-│
 ├── transactions/
-│   ├── views.py
-│   ├── urls.py
-│   └── templates/
-│
 ├── budgets/
-│   ├── views.py
-│   ├── urls.py
-│   └── templates/
-│
 ├── reports/
-│   ├── views.py
-│   └── urls.py
-│
 ├── core/
-│   └── database.py
-│
+│   ├── db.py
+│   └── management/
+│       └── commands/
+│           └── seed_categories.py
 ├── templates/
-│   ├── base.html
-│   ├── dashboard.html
-│   └── registration/
-│
 └── static/
-    ├── css/
-    ├── js/
-    └── images/
+```
 
-🔒 Security Considerations
+## 🔒 Security Notes
 
-- Use secure password hashing for account credentials.
-- - Keep Django secret keys and database credentials out of source control.
-- Validate user input on the server side.
-- Enforce authentication and authorization for private pages.
-- Restrict database queries to the authenticated user's records.
-- Use Django's CSRF protection for applicable forms.
-- Use HTTPS and secure cookie settings when deploying the application.
+-   Passwords must be stored using secure password hashing, never as
+    plain text.
+-   Keep the Django secret key and database credentials out of source
+    control.
+-   Validate user input on the server side.
+-   Require authentication for private financial pages.
+-   Filter database operations by the authenticated user's ID.
+-   Use CSRF protection for applicable forms.
+-   This project is intended for learning and local development. Before
+    public deployment, configure HTTPS, secure cookies, production
+    settings, backups, rate limiting, and conduct a security review.
 
-📌 Project Status
+## 📌 Project Information
 
-- Project Title: Personal Expense Tracker
-- Project Type: College Mini-Project
-- Domain: Web Application / Personal Finance Management
-- Backend: Python and Django
-- Database: MongoDB
-- Database Integration: PyMongo
-- Frontend: HTML5, CSS3, Bootstrap 5, and JavaScript
-- Visualization: Chart.js
-- Current Stage: Design and Planning
+-   **Project Title:** Personal Expense Tracker
+-   **Project Type:** College Mini-Project
+-   **Domain:** Personal Finance Management
+-   **Backend:** Python and Django
+-   **Database:** MongoDB
+-   **Database Integration:** PyMongo
+-   **Frontend:** HTML, CSS, Bootstrap, and JavaScript
+-   **Charts:** Chart.js
+-   **Author:** Dhiraj Kale
+-   **GitHub:** <https://github.com/Dhiraj-Kale/>
 
-🔮 Future Enhancements
+## 🔮 Future Enhancements
 
-- Export financial reports to CSV and PDF.
-- Introduce individual budgets for expense categories.
-- Add personal savings goals.
-- Compare spending across multiple months.
-- Implement advanced transaction search and filtering.
-- Add recurring transactions and reminders.
-- Deploy the application to a secure cloud environment.
-- Improve analytics with additional financial insights.
+-   Export reports to CSV and PDF.
+-   Add category-specific budgets.
+-   Add savings goals.
+-   Compare spending across multiple months.
+-   Add recurring transactions and reminders.
+-   Improve transaction search and filtering.
+-   Deploy the application to a secure cloud environment.
 
-🎓 Learning Outcomes
+## 🎓 Learning Outcomes
 
-This project demonstrates practical implementation of:
+This project provides practical experience with:
 
-- Python web application development.
-- Django routing, views, templates, and authentication.
-- MongoDB database integration using PyMongo.
-- CRUD (Create, Read, Update, Delete) operations.
-- User-level access control and data validation.
-- Responsive web design using Bootstrap.
-- Data visualization using Chart.js.
-- Personal finance tracking and budget management.
+-   Python and Django web application development.
+-   Django URLs, views, templates, and authentication workflows.
+-   MongoDB integration using PyMongo.
+-   CRUD operations.
+-   User-level access control and validation.
+-   Responsive interfaces using Bootstrap.
+-   Data visualization using Chart.js.
 
-🤝 Contributing
+## 🤝 Contributing
 
-Contributions and suggestions are welcome.
+Suggestions and improvements are welcome.
 
-1. Fork the repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Push your branch to GitHub.
-5. Open a pull request.
+1.  Fork the repository.
+2.  Create a feature branch.
+3.  Make and test your changes.
+4.  Commit and push your branch.
+5.  Open a pull request.
 
-📄 License
+## 📄 License
 
-This project can be distributed under the MIT License. Add a "LICENSE" file to the repository if you choose to use that license.
+No license has been specified yet. If you want others to reuse, modify,
+or distribute this project, choose an appropriate license and add its
+license text in a `LICENSE` file.
 
-👨‍💻 Author
+------------------------------------------------------------------------
 
-Your Name
-
-- GitHub: "Dhiraj-Kale" https://github.com/Dhiraj-Kale/
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
-
-Personal Expense Tracker — Track your money, manage your budget, and build better financial habits.
+⭐ **Personal Expense Tracker --- Track your money, manage your budget,
+and build better financial habits.**

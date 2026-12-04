@@ -1,8 +1,8 @@
 {% extends "core/base.html" %}
 {% block content %}
-<div class="card p-5 text-center mt-5">
+<div class="card hero p-5 text-center mt-4">
  <h1 class="fw-bold">Manage your money with confidence</h1>
  <p class="text-secondary fs-5">Track income, expenses, monthly budgets and spending reports in one place.</p>
- <div><a class="btn btn-primary me-2" href="{% url 'accounts:register' %}">Create account</a><a class="btn btn-outline-primary" href="{% url 'accounts:login' %}">Login</a></div>
+ <div><a class="btn btn-light fw-semibold me-2" href="{% url 'accounts:register' %}">Create account</a><a class="btn btn-outline-light" href="{% url 'accounts:login' %}">Login</a></div>
 </div>
 {% endblock %}
